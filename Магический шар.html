@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магический Хрустальный Шар</title>
+    <style>
+        /* Подключаем красивые шрифты */
+        @import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a3a 0%, #0a0a1a 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Контейнер для шара и подставки */
+        .scene {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        /* Сам хрустальный шар */
+        .crystal-ball {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), rgba(100,150,255,0.1) 40%, rgba(20,20,50,0.8) 100%);
+            box-shadow: 
+                inset 0 0 50px rgba(100, 150, 255, 0.3),
+                inset 10px 10px 30px rgba(255, 255, 255, 0.1),
+                0 0 30px rgba(100, 150, 255, 0.4),
+                0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            animation: pulse 4s infinite alternate;
+        }
+
+        .crystal-ball:hover {
+            box-shadow: 
+                inset 0 0 60px rgba(150, 200, 255, 0.5),
+                inset 10px 10px 30px rgba(255, 255, 255, 0.2),
+                0 0 50px rgba(150, 200, 255, 0.8),
+                0 10px 20px rgba(0, 0, 0, 0.5);
+            transform: scale(1.02);
+        }
+
+        .crystal-ball:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: inset 0 0 50px rgba(100, 150, 255, 0.3), 0 0 20px rgba(100, 150, 255, 0.3); }
+            100% { box-shadow: inset 0 0 70px rgba(150, 200, 255, 0.5), 0 0 40px rgba(150, 200, 255, 0.6); }
+        }
+
+        /* Внутренняя часть шара (чтобы снег и елка не вылезали за края) */
+        .inside {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 80%, #2a3b5c 0%, #101828 100%);
+        }
+
+        /* Блик на стекле */
+        .glare {
+            position: absolute;
+            width: 120px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            top: 30px;
+            left: 40px;
+            transform: rotate(-30deg);
+            filter: blur(5px);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Подставка */
+        .base {
+            width: 200px;
+            height: 40px;
+            background: linear-gradient(to bottom, #d4af37, #8b6508);
+            border-radius: 50%;
+            margin-top: -20px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.5), inset 0 -5px 10px rgba(0,0,0,0.3);
+            z-index: -1;
+        }
+
+        /* --- ЕЛКА --- */
+        .tree-container {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 120px;
+        }
+
+        .tree-layer {
+            width: 0;
+            height: 0;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .tree-layer:nth-child(1) {
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid #1b5e20;
+            margin-bottom: -15px;
+            z-index: 3;
+        }
+        .tree-layer:nth-child(2) {
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 40px solid #2e7d32;
+            margin-bottom: -15px;
+            z-index: 2;
+        }
+        .tree-layer:nth-child(3) {
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 45px solid #388e3c;
+            z-index: 1;
+        }
+
+        .trunk {
+            width: 15px;
+            height: 20px;
+            background: #5d4037;
+            margin: 0 auto;
+            border-radius: 0 0 3px 3px;
+        }
+
+        /* Игрушки на елке */
+        .ornament {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px currentColor;
+        }
+        .o1 { background: #ff5252; color: #ff5252; top: 30%; left: 40%; }
+        .o2 { background: #ffd740; color: #ffd740; top: 50%; left: 60%; }
+        .o3 { background: #448aff; color: #448aff; top: 70%; left: 35%; }
+        .o4 { background: #e040fb; color: #e040fb; top: 65%; left: 65%; }
+        .o5 { background: #69f0ae; color: #69f0ae; top: 45%; left: 45%; }
+
+        /* Звезда на верхушке */
+        .star {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+            animation: twinkle 1.5s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.7; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* --- СНЕЖИНКИ --- */
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(320px) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Эффект магии при нажатии */
+        .magic-active .inside {
+            animation: magicSwirl 0.8s ease-out;
+        }
+
+        @keyframes magicSwirl {
+            0% { filter: brightness(1) hue-rotate(0deg); }
+            50% { filter: brightness(1.5) hue-rotate(20deg); }
+            100% { filter: brightness(1) hue-rotate(0deg); }
+        }
+
+        /* --- ТЕКСТ ПРЕДСКАЗАНИЯ --- */
+        .prediction-box {
+            max-width: 400px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .prediction-text {
+            font-family: 'Marck Script', cursive;
+            font-size: 28px;
+            color: #e0e0ff;
+            text-shadow: 0 0 10px rgba(150, 200, 255, 0.8);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+            line-height: 1.3;
+        }
+
+        .prediction-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hint {
+            color: #7986cb;
+            font-size: 14px;
+            margin-top: 10px;
+            font-style: italic;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <div class="crystal-ball" id="crystalBall">
+            <div class="glare"></div>
+            <div class="inside" id="insideBall">
+                <!-- Елка -->
+                <div class="tree-container">
+                    <div class="star">★</div>
+                    <div class="tree-layer"></div>
+                    <div class="tree-layer"></div>
+                    <div class="tree-layer"></div>
+                    <div class="trunk"></div>
+                    <!-- Игрушки -->
+                    <div class="ornament o1"></div>
+                    <div class="ornament o2"></div>
+                    <div class="ornament o3"></div>
+                    <div class="ornament o4"></div>
+                    <div class="ornament o5"></div>
+                </div>
+                <!-- Контейнер для снега создается через JS -->
+            </div>
+        </div>
+        <div class="base"></div>
+    </div>
+
+    <div class="prediction-box">
+        <div class="prediction-text" id="predictionText">Нажми на шар, чтобы узнать свое новогоднее предсказание...</div>
+    </div>
+    <div class="hint">✧ Магия работает по клику ✧</div>
+
+    <script>
+        // 20 доброжелательных предсказаний
+        const predictions = [
+            "В новом году вас ждет неожиданная встреча, которая изменит жизнь к лучшему! ✨",
+            "Звезды шепчут, что грядущий год принесет вам финансовое изобилие и стабильность. 💰",
+            "Ваше самое смелое желание обязательно сбудется этой зимой! 🌟",
+            "Новый год подарит вам море ярких путешествий и незабываемых эмоций. 🌍",
+            "Вас ждет год, полный творчества, вдохновения и новых идей! 🎨",
+            "В вашей семье воцарятся гармония, уют и бесконечная любовь. ❤️",
+            "Хрустальный шар видит, как вы достигнете всех своих профессиональных целей. 🏆",
+            "Грядущий год будет щедр на приятные сюрпризы и теплые подарки. 🎁",
+            "Ваше здоровье будет крепким, а энергия — неиссякаемой! ⚡",
+            "Вас ждет встреча со старым другом, которая подарит много радости. 🤝",
+            "Новый год откроет перед вами двери к новым знаниям и возможностям. 📚",
+            "Удача станет вашей верной спутницей на протяжении всех 12 месяцев. 🍀",
+            "Вас ждет год, наполненный смехом, весельем и праздничным настроением. 🎉",
+            "Хрустальный шар обещает вам исполнение заветной мечты в самом начале года. 🪄",
+            "В новом году вы окружите себя искренними и верными людьми. 👯‍♀️",
+            "Вас ждет романтическое приключение, которое согреет ваше сердце. 💘",
+            "Новый год принесет вам спокойствие, умиротворение и душевный баланс. 🧘‍♀️",
+            "Каждая ваша идея в новом году будет поддержана и реализована! 💡",
+            "Вас ждет год, когда вы наконец-то найдете время для себя и своих хобби. 🎸",
+            "Магия Нового года исполнит все ваши самые добрые и светлые надежды! 🎄"
+        ];
+
+        const ball = document.getElementById('crystalBall');
+        const insideBall = document.getElementById('insideBall');
+        const predictionText = document.getElementById('predictionText');
+        let lastIndex = -1;
+
+        // Генерация снежинок
+        function createSnowflakes() {
+            const snowCount = 40;
+            for (let i = 0; i < snowCount; i++) {
+                const snow = document.createElement('div');
+                snow.classList.add('snowflake');
+                
+                // Рандомные параметры для каждой снежинки
+                const size = Math.random() * 4 + 2; // от 2 до 6 px
+                const leftPos = Math.random() * 100; // от 0 до 100%
+                const duration = Math.random() * 5 + 4; // от 4 до 9 сек
+                const delay = Math.random() * 5; // задержка начала
+
+                snow.style.width = `${size}px`;
+                snow.style.height = `${size}px`;
+                snow.style.left = `${leftPos}%`;
+                snow.style.animationDuration = `${duration}s`;
+                snow.style.animationDelay = `${delay}s`;
+                
+                insideBall.appendChild(snow);
+            }
+        }
+
+        // Обработка клика по шару
+        ball.addEventListener('click', () => {
+            // Выбираем случайное предсказание (не повторяя предыдущее)
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * predictions.length);
+            } while (randomIndex === lastIndex && predictions.length > 1);
+            lastIndex = randomIndex;
+
+            // Добавляем эффект магии
+            ball.classList.add('magic-active');
+            setTimeout(() => ball.classList.remove('magic-active'), 800);
+
+            // Анимация смены текста
+            predictionText.classList.remove('show');
+            
+            setTimeout(() => {
+                predictionText.textContent = predictions[randomIndex];
+                predictionText.classList.add('show');
+            }, 400); // Задержка равна времени скрытия текста
+        });
+
+        // Запуск снега при загрузке
+        createSnowflakes();
+    </script>
+</body>
+</html>
